@@ -1,0 +1,14 @@
+<div>
+    <form [formGroup]="formGeneric" (ngSubmit)="validateform()">
+        <label for="name">Nom:</label>
+        <input type="text" id="name" name="name" formControlName="nom">
+<!--Seccio de control d'errors de l'input nom-->
+@if (formGeneric.get('nom')?.invalid && formGeneric.get('nom')?.touched) {
+
+    @if (formGeneric.get('nom')?.errors?.['required']) {
+        <p style="color: red;">El nombre es obligatorio</p>
+    }
+}
+        <button type="submit">Enviar</button>
+    </form>
+</div>

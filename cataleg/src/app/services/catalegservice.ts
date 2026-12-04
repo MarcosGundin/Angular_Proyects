@@ -1,31 +1,10 @@
-import { Component } from '@angular/core';
-import { ActivatedRoute, ParamMap } from '@angular/router';
+import { Injectable } from '@angular/core';
 
-@Component({
-  selector: 'app-menu-atractivo',
-  imports: [],
-  templateUrl: './menu-atractivo.html',
-  styleUrl: './menu-atractivo.css',
+@Injectable({
+  providedIn: 'root',
 })
-
-
-export class MenuAtractivoComponent {
- id:number=0;
- producte:any;
-
-  constructor(private activatedRoute: ActivatedRoute) {//<--injectem aquest paràmetre
-    
-    //esperem que ens passin el paràmetre, això ho fem amb el subscribe
-    this.activatedRoute.paramMap.subscribe((parametros: ParamMap) => {
-      
-      //recollim el paràmetre gràcies a parametro.get. Afegim un signe ! per assegurar a parseInt() que no serà un null o ni undefined
-      this.id = parseInt(parametros.get("id")!);//recollim el número que fa de paràmetre
-
-      this.producte = this.productes.find(p => p.id === this.id);
-      console.log('producte trobat: ', this.productes);
-    });
-}
-productes = [
+export class Catalegservice {
+  productes = [
     { id: 1, nom: 'Ratolí òptic', preu: 15, disponible: true },
     { id: 2, nom: 'Auriculars sense fils', preu: 45, disponible: false },
     { id: 3, nom: 'Teclat mecànic', preu: 80, disponible: true },
@@ -58,5 +37,10 @@ productes = [
     { id: 30, nom: 'Trípode flexible per a mòbil', preu: 13.9, disponible: true },
     { id: 31, nom: 'Lector de targetes SD', preu: 12, disponible: true },
 ];
-
+getCataleg(){
+  return this.productes;
+}
+getProductById(id: number) {
+  return this.productes.find(p => p.id === id);
+}
 }
