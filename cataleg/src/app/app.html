@@ -1,0 +1,19 @@
+<app-menu></app-menu>
+
+<main class="container my-4">
+  @if (esInici) {
+    <section class="p-5 mb-4 bg-light rounded-3 text-center shadow-sm">
+      <h1 class="display-5 fw-bold">Benvingut a la {{ titol }}</h1>
+      <p class="fs-5 text-muted mb-4">Accessoris de PC i gadgets al millor preu.</p>
+      <a routerLink="/productes" class="btn btn-primary btn-lg">Veure només el catàleg</a>
+    </section>
+  } @else {
+    <h1 class="text-center mb-4">{{ titol }}</h1>
+  }
+
+  <router-outlet></router-outlet>
+</main>
+
+<footer class="bg-dark text-light text-center py-3 mt-5">
+  <small>© 2026 {{ titol }}</small>
+</footer>

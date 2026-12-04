@@ -1,0 +1,24 @@
+<h2 class="mb-4">{{ titol }}:</h2>
+
+
+<ul class="list-group shadow-sm">
+  @for (p of productes; track p.nom) {
+    <a routerLink="/menu-atractivo/{{p.id}}" routerLinkActive="" class="text-decoration-none">
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      <span>
+        <strong>{{ p.id }} - {{ p.nom }}</strong> - {{ p.preu }}€
+      </span>
+
+      @if (p.disponible) {
+        <span class="badge bg-success">En estoc</span>
+      } @else {
+        <span class="badge bg-danger">No disponible</span>
+      }
+    </li>
+    </a>
+  }
+</ul>
+
+
+
+<p class="text-muted mt-3">Total de productes: {{ productes.length }}</p>
