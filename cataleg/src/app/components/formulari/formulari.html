@@ -1,6 +1,6 @@
 <div>
     <form [formGroup]="formGeneric" (ngSubmit)="validateform()">
-        <label for="name">Nom:</label>
+        <label for="name">Nom: </label>
         <input type="text" id="name" name="name" formControlName="nom">
 <!--Seccio de control d'errors de l'input nom-->
 @if (formGeneric.get('nom')?.invalid && formGeneric.get('nom')?.touched) {
@@ -8,7 +8,58 @@
     @if (formGeneric.get('nom')?.errors?.['required']) {
         <p style="color: red;">El nombre es obligatorio</p>
     }
+    @if (formGeneric.get('nom')?.errors?.['minlength']) {
+    <p style="color: red;">El nombre ha de tenir almenys 3 caràcters</p>
+    }
+    @if (formGeneric.get('nom')?.errors?.['maxlenght']) {
+    <p style="color: red;">El nombre ha de tenir un màxim de 50 caràcters</p>
+    }
+    @if (formGeneric.get('nom')?.errors?.['pattern']) {
+    <p style="color: red;">El nombre ha de tenir el format adecuat</p>
+    }
 }
-        <button type="submit">Enviar</button>
+        <label for="email">Email: </label>
+        <input type="email" id="email" name="email" formControlName="email">
+<!--Seccio de control d'errors de l'input email-->
+@if (formGeneric.get('email')?.invalid && formGeneric.get('email')?.touched) {
+
+    @if (formGeneric.get('email')?.errors?.['required']) {
+        <p style="color: red;">El email es obligatorio</p>
+    }
+    @if (formGeneric.get('email')?.errors?.['email']) {
+        <p style="color: red;">Escribe una dirección de correo valida</p>
+    }
+    @if (formGeneric.get('email')?.errors?.['maxlenght']) {
+    <p style="color: red;">El maximo de caracteres para este campo es de 254</p>
+    }
+}
+        <label for="edat">Edat: </label>
+        <input type="number" id="edat" name="edat" formControlName="edat">
+<!--Seccio de control d'errors de l'input edat-->
+@if (formGeneric.get('edat')?.invalid && formGeneric.get('edat')?.touched) {
+
+    @if (formGeneric.get('edat')?.errors?.['required']) {
+        <p style="color: red;">El campo edat es obligatorio</p>
+    }
+    @if (formGeneric.get('edat')?.errors?.['min']) {
+        <p style="color: red;">La edat tiene que ser de 0 años como mínimo</p>
+    }
+    @if (formGeneric.get('edat')?.errors?.['max']) {
+    <p style="color: red;">La edad tiene que ser como maximo de 150 años</p>
+    }
+    @if (formGeneric.get('nom')?.errors?.['pattern']) {
+    <p style="color: red;">la edad ha de tenir el format adecuat</p>
+    }
+}
+        <label for="date">Fecha de nacimiento: </label>
+        <input type="date" id="data" name="data" formControlName="data">
+<!--Seccio de control d'errors de l'input edat-->
+@if (formGeneric.get('data')?.invalid && formGeneric.get('data')?.touched) {
+
+    @if (formGeneric.get('data')?.errors?.['required']) {
+        <p style="color: red;">La fecha es obligatoria</p>
+    }
+}
+        <button type="submit" >Enviar</button>
     </form>
 </div>
