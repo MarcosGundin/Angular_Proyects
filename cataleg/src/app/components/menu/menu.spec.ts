@@ -1,6 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { Menu } from './menu';
+import { MenuComponent as Menu } from './menu';
 
 describe('Menu', () => {
   let component: Menu;

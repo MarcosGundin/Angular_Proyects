@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { DetalleProductoComponent } from '../detalle-producto/detalle-producto';
 import { Router, RouterLink } from '@angular/router';
-import { Catalegservice } from '../services/catalegservice';
+import { Catalegservice } from '../../services/catalegservice';
 
 interface Producte {
   id: number;

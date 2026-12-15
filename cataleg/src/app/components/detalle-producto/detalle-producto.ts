@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';
-import { Catalegservice } from '../services/catalegservice';
+import { Catalegservice } from '../../services/catalegservice';
 
 @Component({
   selector: 'app-detalle-producto',

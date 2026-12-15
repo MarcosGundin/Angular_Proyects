@@ -1,0 +1,131 @@
+
+<div class="mx-auto" style="max-width: 700px;">
+  <h2 class="mb-4">Registre</h2>
+
+  <form [formGroup]="formRegistre" (ngSubmit)="validateform()">
+
+    <div class="mb-3">
+      <label for="nom" class="form-label">Nom d'usuari:</label>
+      <div class="d-flex align-items-center gap-2">
+        <input type="text" id="nom" class="form-control" formControlName="nom" />
+
+        @if (nom.invalid && nom.touched) {
+          @if (nom.errors?.['required']) {
+            <small class="text-danger text-nowrap">El nom d'usuari és obligatori</small>
+          }
+          @if (nom.errors?.['minlength']) {
+            <small class="text-danger text-nowrap">Mínim 4 caràcters</small>
+          }
+          @if (nom.errors?.['maxlength']) {
+            <small class="text-danger text-nowrap">Màxim 20 caràcters</small>
+          }
+          @if (nom.errors?.['pattern']) {
+            <small class="text-danger text-nowrap">Només lletres, números i _</small>
+          }
+        }
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="contrasenya" class="form-label">Contrasenya:</label>
+      <div class="d-flex align-items-center gap-2">
+        <input type="password" id="contrasenya" class="form-control" formControlName="contrasenya" />
+
+        @if (contrasenya.invalid && contrasenya.touched) {
+          @if (contrasenya.errors?.['required']) {
+            <small class="text-danger text-nowrap">La contrasenya és obligatòria</small>
+          }
+          @if (contrasenya.errors?.['minlength']) {
+            <small class="text-danger text-nowrap">Mínim 8 caràcters</small>
+          }
+          @if (contrasenya.errors?.['maxlength']) {
+            <small class="text-danger text-nowrap">Màxim 30 caràcters</small>
+          }
+          @if (contrasenya.errors?.['pattern']) {
+            <small class="text-danger text-nowrap">Ha de tenir almenys una lletra i un número</small>
+          }
+        }
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="repetirContrasenya" class="form-label">Repetir contrasenya:</label>
+      <div class="d-flex align-items-center gap-2">
+        <input type="password" id="repetirContrasenya" class="form-control" formControlName="repetirContrasenya" />
+
+        @if (repetirContrasenya.touched) {
+          @if (repetirContrasenya.errors?.['required']) {
+            <small class="text-danger text-nowrap">Has de repetir la contrasenya</small>
+          } @else if (formRegistre.errors?.['noCoincideix']) {
+            <small class="text-danger text-nowrap">Les contrasenyes no coincideixen</small>
+          }
+        }
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="email" class="form-label">Email:</label>
+      <div class="d-flex align-items-center gap-2">
+        <input type="email" id="email" class="form-control" formControlName="email" />
+
+        @if (email.invalid && email.touched) {
+          @if (email.errors?.['required']) {
+            <small class="text-danger text-nowrap">L'email és obligatori</small>
+          }
+          @if (email.errors?.['email']) {
+            <small class="text-danger text-nowrap">Escriu un email vàlid</small>
+          }
+          @if (email.errors?.['maxlength']) {
+            <small class="text-danger text-nowrap">Màxim 254 caràcters</small>
+          }
+        }
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="dni" class="form-label">DNI:</label>
+      <div class="d-flex align-items-center gap-2">
+        <input type="text" id="dni" class="form-control" formControlName="dni" maxlength="9" />
+
+        @if (dni.invalid && dni.touched) {
+          @if (dni.errors?.['required']) {
+            <small class="text-danger text-nowrap">El DNI és obligatori</small>
+          }
+          @if (dni.errors?.['minlength'] || dni.errors?.['maxlength']) {
+            <small class="text-danger text-nowrap">El DNI ha de tenir 9 caràcters</small>
+          }
+          @if (dni.errors?.['pattern']) {
+            <small class="text-danger text-nowrap">Format: 8 números i 1 lletra</small>
+          }
+          @if (dni.hasError('dniInvalido')) {
+            <small class="text-danger text-nowrap">El DNI no és vàlid</small>
+          }
+        }
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label for="dataNaixement" class="form-label">Data de naixement:</label>
+      <div class="d-flex align-items-center gap-2">
+        <input
+          type="date"
+          id="dataNaixement"
+          class="form-control"
+          formControlName="dataNaixement"
+        />
+
+        @if (dataNaixement.invalid && dataNaixement.touched) {
+          @if (dataNaixement.errors?.['required']) {
+            <small class="text-danger text-nowrap">La data és obligatòria</small>
+          }
+          @if (dataNaixement.errors?.['dataInvalida']) {
+            <small class="text-danger text-nowrap">La data no és correcta</small>
+          }
+        }
+      </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Registrar-me</button>
+
+  </form>
+</div>

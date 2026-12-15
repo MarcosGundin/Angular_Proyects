@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
-import { MenuComponent } from './menu/menu';
+import { MenuComponent } from './components/menu/menu';
 
 @Component({
   selector: 'app-root',
