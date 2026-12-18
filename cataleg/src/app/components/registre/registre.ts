@@ -81,10 +81,11 @@ export class Registre {
         ],
       }),
 
-      dataNaixement: new FormControl('', [
-        Validators.required,
-        this.validatorDate(),
-      ]),
+      dataNaixement: new FormControl('', {
+        nonNullable: true,
+        validators: [Validators.required,
+                    this.validatorDate()],
+      }),
     },
     { validators: contrasenyesIguals }
   );
@@ -194,4 +195,7 @@ export class Registre {
       alert('Aquest usuari ja existeix');
     }
   }
+  constructor() {
+      console.log('Logueado:', this.usuarisService.estaLogueado());
+    }
 }

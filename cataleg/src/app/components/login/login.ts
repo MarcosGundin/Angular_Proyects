@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Usuarisservice } from '../../services/usuarisservice';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-login',
@@ -10,6 +11,10 @@ import { Usuarisservice } from '../../services/usuarisservice';
 })
 export class Login {
   private usuarisService = inject(Usuarisservice);
+  constructor() {
+  console.log('Logueado:', this.usuarisService.estaLogueado());
+}
+   private router = inject(Router);
 
   formLogin = new FormGroup({
     nom: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
@@ -30,13 +35,14 @@ export class Login {
     }
 
     const { nom, contrasenya } = this.formLogin.getRawValue();
-    const usuari = this.usuarisService.login(nom, contrasenya);
 
     if (this.usuarisService.login(nom, contrasenya)) {
-      alert('T\'has validat correctament');
+      localStorage.setItem('Usuario', nom);
+      this.router.navigate(['/productes']);
     } else {
       alert('Usuari o contrasenya incorrectes');
     }
   }
 }
+
 

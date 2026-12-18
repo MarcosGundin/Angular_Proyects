@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { ActivatedRoute, ParamMap } from '@angular/router';
 import { Catalegservice } from '../../services/catalegservice';
-
+import { Usuarisservice } from '../../services/usuarisservice';
 @Component({
   selector: 'app-detalle-producto',
   imports: [],
@@ -14,8 +14,8 @@ export class DetalleProductoComponent {
  id:number=0;
  producte:any;
 
-  constructor(private activatedRoute: ActivatedRoute, private catalegservice:Catalegservice) {//<--injectem aquest paràmetre
-    
+  constructor(private activatedRoute: ActivatedRoute, private catalegservice:Catalegservice, private usuarisService: Usuarisservice) {//<--injectem aquest paràmetre
+    console.log('Logueado:', this.usuarisService.estaLogueado());
     //esperem que ens passin el paràmetre, això ho fem amb el subscribe
     this.activatedRoute.paramMap.subscribe((parametros: ParamMap) => {
       

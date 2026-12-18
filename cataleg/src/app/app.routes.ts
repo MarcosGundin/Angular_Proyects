@@ -6,6 +6,7 @@ import { DetalleProductoComponent } from './components/detalle-producto/detalle-
 import { Formulari } from './components/formulari/formulari';
 import { Login } from './components/login/login';
 import { Registre } from './components/registre/registre';
+import { Logout } from './logout/logout';
 
 export const routes: Routes = [
   { path: '', component: LlistaProductes },
@@ -16,5 +17,6 @@ export const routes: Routes = [
   { path: "formulari", component: Formulari},
   { path: 'login', component: Login },
   { path: 'registre', component: Registre },
+  { path: 'cerrarsesion', component: Logout },
   { path: '**', component: Pagina404Component },
 ];

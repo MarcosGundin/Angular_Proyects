@@ -2,16 +2,16 @@
   <div class="container">
     <a class="navbar-brand fw-bold" routerLink="/">🖥️ Botiga</a>
 
-    <button class="navbar-toggler" type="button"
-            data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal">
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <div class="collapse navbar-collapse" id="menuPrincipal">
       <ul class="navbar-nav ms-auto">
+        @if (usuarisService.estaLogueado()) {
         <li class="nav-item">
           <a class="nav-link" routerLink="/" routerLinkActive="active"
-             [routerLinkActiveOptions]="{ exact: true }">Inici</a>
+            [routerLinkActiveOptions]="{ exact: true }">Inici</a>
         </li>
         <li class="nav-item">
           <a class="nav-link" routerLink="/nosaltres">Nosaltres</a>
@@ -23,11 +23,17 @@
           <a class="nav-link" routerLink="/formulari" routerLinkActive="active">Formulari</a>
         </li>
         <li class="nav-item">
+          <a class="nav-link" routerLink="/cerrarsesion" routerLinkActive="active">Cerrar Sesión</a>
+        </li>
+        }
+        @if (!usuarisService.estaLogueado()) {
+        <li class="nav-item">
           <a class="nav-link" routerLink="/login" routerLinkActive="active">Login</a>
         </li>
         <li class="nav-item">
           <a class="nav-link" routerLink="/registre" routerLinkActive="active">Registre</a>
         </li>
+        }
       </ul>
     </div>
   </div>

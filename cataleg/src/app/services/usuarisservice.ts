@@ -23,6 +23,13 @@ export class Usuarisservice {
     return usuari !== undefined;
   }
 
+  estaLogueado(): boolean{
+    if (localStorage.getItem('Usuario')) {
+      return true;
+    }else{
+      return false;
+    }
+  }
   // Retorna false si l'usuari ja existeix, i true si s'ha pogut registrar
   registre(usuari: Usuari): boolean {
     const existeix = this.usuaris.find((u) => u.nom === usuari.nom);

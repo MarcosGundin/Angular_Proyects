@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { Usuarisservice } from '../../services/usuarisservice';
 
 @Component({
   selector: 'app-menu',
@@ -7,4 +8,9 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
   imports: [RouterLink, RouterLinkActive],
   templateUrl: './menu.html',
 })
-export class MenuComponent {}
+export class MenuComponent {
+  usuarisService = inject(Usuarisservice);
+  constructor() {
+    console.log('Logueado:', this.usuarisService.estaLogueado());
+  }
+}

@@ -2,7 +2,7 @@
 
 
 <ul class="list-group shadow-sm">
-  @for (p of productos; track p.nom) {
+  @for (p of productos | paginate:{itemsPerPage: itemsPage, currentPage: myPage}; track p.nom) {
     <a routerLink="/detalle-producto/{{p.id}}" routerLinkActive="" class="text-decoration-none">
     <li class="list-group-item d-flex justify-content-between align-items-center">
       <span>
@@ -19,6 +19,15 @@
   }
 </ul>
 
+<pagination-controls (pageChange)="myPage = $event"
+
+previousLabel="Anterior"
+
+nextLabel="Següent"
+
+firstLabel="Primera"
+
+lastLabel="Última"></pagination-controls>
 
 
 <p class="text-muted mt-3">Total de productes: {{ productos.length }}</p>

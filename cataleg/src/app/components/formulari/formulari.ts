@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { email } from '@angular/forms/signals';
+import { Usuarisservice } from '../../services/usuarisservice';
 
 @Component({
   selector: 'app-formulari',
@@ -42,5 +43,8 @@ export class Formulari {
     } else {
       alert("Formulario enviado correctamente");
     }
+  }
+  constructor(private usuarisService: Usuarisservice) {
+    console.log('Logueado:', this.usuarisService.estaLogueado());
   }
 }
